@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大清官制图鉴 · 中枢 · 军机 · 八旗 · 绿营 · 督抚 · 清末新政</title>
+<style>.back-home{position:fixed;right:18px;bottom:18px;z-index:90;padding:9px 14px;border-radius:999px;background:#fffaf1;color:#17212b;border:1px solid #d2d8dc;box-shadow:0 8px 24px rgba(22,40,60,.14);font:inherit;font-size:.86rem;font-weight:700}.back-home:hover{background:#dde8f2}</style>
+<script>try{if(location.hash){sessionStorage.setItem('openTab',location.hash.slice(1));history.replaceState(null,'',location.pathname+location.search);}}catch(e){}</script>
+<style>
+  :root{
+    --paper:#f3efe6;
+    --paper-2:#fffaf1;
+    --ink:#17212b;
+    --muted:#627080;
+    --line:#d2d8dc;
+    --line-2:#b8c3ca;
+    --blue:#1f3a5f;
+    --blue-soft:#dde8f2;
+    --red:#a4312b;
+    --red-soft:#f2dcd8;
+    --gold:#b1832f;
+    --gold-soft:#f3e8cb;
+    --jade:#2d6b61;
+    --jade-soft:#dcece8;
+    --purple:#68527a;
+    --purple-soft:#e9e1f0;
+    --shadow:0 16px 44px rgba(22,40,60,.11);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 4%,rgba(31,58,95,.10),transparent 30rem),
+      radial-gradient(circle at 86% 3%,rgba(164,49,43,.07),transparent 26rem),
+      linear-gradient(90deg,rgba(28,45,65,.035) 1px,transparent 1px),
+      linear-gradient(rgba(28,45,65,.035) 1px,transparent 1px),
+      var(--paper);
+    background-size:auto,auto,34px 34px,34px 34px,auto;
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    line-height:1.68;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1460px;margin:0 auto;padding:28px 22px 90px}
+  .masthead{
+    position:relative;
+    overflow:hidden;
+    padding:42px 42px 34px;
+    color:#f7f9ff;
+    background:
+      radial-gradient(circle at 82% 16%,rgba(255,236,190,.18),transparent 18rem),
+      radial-gradient(circle at 12% 92%,rgba(120,170,255,.12),transparent 20rem),
+      linear-gradient(135deg,#101b2a,#1f3a5f 58%,#3a5d80);
+    border:1px solid #142538;
+    border-radius:24px;
+    box-shadow:var(--shadow);
+  }
+  .masthead::after{
+    content:"清";
+    position:absolute;
+    right:34px;
+    top:-46px;
+    font-size:clamp(10rem,24vw,20rem);
+    line-height:1;
+    color:rgba(255,245,220,.07);
+    font-weight:700;
+    pointer-events:none;
+  }
+  .kicker{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    letter-spacing:.24em;
+    font-size:.78rem;
+    color:#e8cf8a;
+  }
+  h1{
+    margin:.18em 0 .1em;
+    font-size:clamp(2.4rem,6vw,5rem);
+    line-height:1.06;
+    letter-spacing:.08em;
+    font-weight:800;
+    text-shadow:0 3px 18px rgba(0,0,0,.22);
+  }
+  .deck{
+    margin:.25em 0 0;
+    max-width:900px;
+    font-size:clamp(1rem,1.8vw,1.22rem);
+    color:#e9eef7;
+  }
+  .header-note{
+    margin-top:18px;
+    max-width:980px;
+    padding:12px 14px;
+    border-left:3px solid #e8cf8a;
+    background:rgba(255,255,255,.08);
+    font-size:.95rem;
+    color:#f7f9ff;
+  }
+  .searchbox{
+    margin-top:22px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    max-width:820px;
+    padding:10px 14px;
+    border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.12);
+    border-radius:999px;
+    backdrop-filter:blur(8px);
+  }
+  .searchbox span{font-size:1.1rem;color:#e8cf8a}
+  .searchbox input{
+    width:100%;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:#f7f9ff;
+    font:inherit;
+    font-size:1rem;
+  }
+  .searchbox input::placeholder{color:#d9e2ef}
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+    gap:10px;
+    margin:18px 0 12px;
+  }
+  .stat{
+    padding:14px 14px 12px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 8px 24px rgba(22,40,60,.06);
+  }
+  .stat b{display:block;font-size:1.55rem;line-height:1.1;color:var(--blue)}
+  .stat span{font-size:.82rem;color:var(--muted);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:60;
+    margin:14px -6px 24px;
+    padding:10px 6px;
+    background:rgba(243,239,230,.9);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(184,195,202,.7);
+  }
+  .tabs{display:flex;gap:8px;overflow:auto;scrollbar-width:thin}
+  .tabs button{
+    flex:0 0 auto;
+    padding:9px 15px;
+    border:1px solid var(--line-2);
+    background:rgba(255,250,241,.9);
+    color:var(--ink);
+    border-radius:999px;
+    font:inherit;
+    font-size:.92rem;
+    cursor:pointer;
+    transition:.18s ease;
+  }
+  .tabs button:hover{border-color:var(--blue);color:var(--blue)}
+  .tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tab{display:none;animation:rise .22s ease both}
+  .tab.active{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .section-head{
+    display:flex;
+    gap:16px;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin:12px 0 18px;
+    padding-bottom:12px;
+    border-bottom:2px solid var(--ink);
+  }
+  .section-head h2{
+    margin:0;
+    font-size:clamp(1.55rem,3vw,2.35rem);
+    line-height:1.15;
+    letter-spacing:.04em;
+  }
+  .section-head p{margin:0;max-width:780px;color:var(--muted);font-size:.95rem}
+  .callout{
+    margin:18px 0;
+    padding:16px 18px;
+    border:1px solid var(--line);
+    border-left:5px solid var(--blue);
+    background:linear-gradient(90deg,var(--blue-soft),rgba(255,250,241,.82));
+    border-radius:12px;
+  }
+  .callout b{color:var(--blue)}
+  .callout.red{border-left-color:var(--red);background:linear-gradient(90deg,var(--red-soft),rgba(255,250,241,.82))}
+  .callout.red b{color:var(--red)}
+  .callout.gold{border-left-color:var(--gold);background:linear-gradient(90deg,var(--gold-soft),rgba(255,250,241,.82))}
+  .callout.gold b{color:#7d5b1e}
+  .callout.jade{border-left-color:var(--jade);background:linear-gradient(90deg,var(--jade-soft),rgba(255,250,241,.82))}
+  .callout.jade b{color:var(--jade)}
+  .panel{
+    padding:18px;
+    background:rgba(255,250,241,.88);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 10px 28px rgba(22,40,60,.06);
+  }
+  .panel h3{margin:0 0 10px;font-size:1.12rem;letter-spacing:.04em}
+  .panel h3 .sub{font-size:.82rem;color:var(--muted);font-weight:400;margin-left:6px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+  .four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .flow{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(120px,1fr));
+    gap:8px;
+    align-items:stretch;
+    margin:16px 0;
+  }
+  .flow .node{
+    position:relative;
+    padding:14px 12px 12px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .flow .node::after{
+    content:"→";
+    position:absolute;
+    right:-15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--blue);
+    font-size:1.25rem;
+    font-weight:700;
+  }
+  .flow .node:last-child::after{content:""}
+  .flow .node h4{margin:0 0 4px;font-size:1rem;color:var(--ink)}
+  .flow .node p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.45}
+  .rankline{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:.78rem;color:var(--red);font-weight:700}
+  .tag{
+    display:inline-block;
+    margin:2px 4px 2px 0;
+    padding:2px 8px;
+    border-radius:999px;
+    border:1px solid var(--line-2);
+    background:#fffdf8;
+    font-size:.75rem;
+    color:var(--muted);
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    white-space:nowrap;
+  }
+  .tag.blue{background:var(--blue-soft);border-color:#b9cce0;color:#1d3b5c}
+  .tag.red{background:var(--red-soft);border-color:#deb6b1;color:#7d211c}
+  .tag.gold{background:var(--gold-soft);border-color:#dfc98f;color:#745419}
+  .tag.jade{background:var(--jade-soft);border-color:#b6d2c8;color:#25584c}
+  .tag.purple{background:var(--purple-soft);border-color:#cdb7d5;color:#563763}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:12px;
+    margin:14px 0;
+  }
+  .card{
+    padding:15px 16px;
+    background:rgba(255,250,241,.92);
+    border:1px solid var(--line);
+    border-top:4px solid var(--blue);
+    border-radius:14px;
+    box-shadow:0 8px 22px rgba(22,40,60,.055);
+    transition:.18s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(22,40,60,.10)}
+  .card h4{margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:.25em 0;font-size:.9rem;color:var(--muted)}
+  .card .key{color:var(--ink);font-weight:700}
+  .card.red{border-top-color:var(--red)}
+  .card.gold{border-top-color:var(--gold)}
+  .card.jade{border-top-color:var(--jade)}
+  .card.purple{border-top-color:var(--purple)}
+  .card.dim{opacity:.16;filter:grayscale(1);transform:none}
+  .tree{
+    margin:0;
+    padding:16px 18px;
+    overflow:auto;
+    background:#fffdf8;
+    border:1px solid var(--line);
+    border-radius:14px;
+    font-family:"Cascadia Mono","Consolas","Noto Sans Mono CJK SC",monospace;
+    font-size:.88rem;
+    line-height:1.75;
+    color:#27313d;
+  }
+  .tree b{color:var(--blue)}
+  .tree i{color:var(--jade);font-style:normal}
+  .tree u{color:var(--gold);text-decoration:none}
+  .mini-flow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin:12px 0;
+  }
+  .mini-flow .step{
+    padding:8px 11px;
+    border-radius:10px;
+    border:1px solid var(--line-2);
+    background:#fffdf8;
+    font-size:.86rem;
+  }
+  .mini-flow .step.hot{background:var(--blue);border-color:var(--blue);color:#fff}
+  .mini-flow .arrow{color:var(--blue);font-weight:800}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:.82rem;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fffdf8;box-shadow:0 10px 28px rgba(22,40,60,.06)}
+  table{width:100%;border-collapse:collapse;min-width:900px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:.88rem}
+  th{position:sticky;top:0;background:#e7edf1;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:.82rem;letter-spacing:.03em;z-index:2}
+  tr:hover td{background:#f8fbfd}
+  td.rank{font-weight:800;color:var(--blue);white-space:nowrap}
+  .small{font-size:.8rem;color:var(--muted)}
+  .timeline{position:relative;margin:18px 0;padding-left:28px}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:8px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(var(--blue),var(--gold),var(--red));
+  }
+  .tl{
+    position:relative;
+    margin:0 0 14px;
+    padding:14px 16px;
+    background:rgba(255,250,241,.92);
+    border:1px solid var(--line);
+    border-radius:14px;
+  }
+  .tl::before{
+    content:"";
+    position:absolute;
+    left:-27px;
+    top:19px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--blue);
+    border:3px solid var(--paper);
+    box-shadow:0 0 0 1px var(--blue);
+  }
+  .tl .year{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:800;color:var(--blue);letter-spacing:.04em}
+  .tl h4{margin:.1em 0 .25em}
+  .tl p{margin:0;font-size:.9rem;color:var(--muted)}
+  .decode{border:1px dashed var(--line-2);background:#fffdf8;border-radius:14px;padding:15px;margin:12px 0}
+  .decode-line{font-size:1.02rem;line-height:2.2}
+  .mark{padding:3px 7px;border-radius:7px;margin:2px 3px;display:inline-block;white-space:nowrap}
+  .mark.official{background:var(--blue-soft);color:#1d3b5c;border:1px solid #b9cce0}
+  .mark.addon{background:var(--gold-soft);color:#745419;border:1px solid #dfc98f}
+  .mark.difference{background:var(--red-soft);color:#7d211c;border:1px solid #deb6b1}
+  .mark.honor{background:var(--purple-soft);color:#563763;border:1px solid #cdb7d5}
+  .dot{
+    display:inline-block;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    margin-right:6px;
+    vertical-align:-3px;
+    border:1px solid rgba(0,0,0,.18);
+    box-shadow:inset -2px -2px 4px rgba(0,0,0,.13), inset 2px 2px 4px rgba(255,255,255,.45);
+  }
+  .footer{
+    margin-top:36px;
+    padding:18px 20px;
+    border-top:2px solid var(--ink);
+    color:var(--muted);
+    font-size:.84rem;
+  }
+  .footer b{color:var(--ink)}
+  .note{font-size:.82rem;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;font-size:.86rem}
+  .kv dt{color:var(--muted);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+  .kv dd{margin:0;color:var(--ink)}
+  .diff{
+    margin:12px 0;
+    padding:16px 18px;
+    overflow:auto;
+    background:#172130;
+    color:#dce7f3;
+    border-radius:14px;
+    font-family:"Cascadia Mono","Consolas","Noto Sans Mono CJK SC",monospace;
+    font-size:.86rem;
+    line-height:1.75;
+  }
+  .diff .del{color:#ffb4ad}
+  .diff .add{color:#a9e8c8}
+  @media (max-width:980px){
+    .two-col,.three-col,.four-col{grid-template-columns:1fr 1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    .flow .node::after{display:none}
+  }
+  @media (max-width:680px){
+    .wrap{padding:14px 12px 70px}
+    .masthead{padding:26px 18px 22px;border-radius:18px}
+    h1{font-size:clamp(2.1rem,10vw,3rem);letter-spacing:.04em;overflow-wrap:anywhere}
+    .deck{font-size:.98rem}
+    .header-note{font-size:.88rem}
+    .searchbox{padding:8px 12px}
+    .searchbox input{font-size:.9rem}
+    .section-head{display:block}
+    .section-head p{margin-top:6px}
+    .two-col,.three-col,.four-col,.flow{grid-template-columns:1fr}
+    .toolbar{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+    th,td{font-size:.82rem;padding:8px 9px}
+    .tree,.diff{font-size:.78rem}
+  }
+  @media print{
+    body{background:#fff}
+    .toolbar,.searchbox{display:none}
+    .tab{display:block !important}
+    .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-home" href="index.html" aria-label="返回历代官制图鉴主页">⌂ 历代官制</a>
+  <header class="masthead">
+    <div class="kicker">QING DYNASTY · 1636—1912</div>
+    <h1>大清官制图鉴</h1>
+    <p class="deck">中枢 · 军机 · 八旗 · 绿营 · 督抚 · 理藩 · 内务府 · 清末新政<br>清代不是明制的简单复制：内阁还在，军机处掌机要；六部有满汉双尚书；地方督抚由差遣变正式；八旗与绿营双轨并行。</p>
+    <div class="header-note"><b>先抓住三条线：</b>中枢看“内阁—军机处—六部”；武官看“八旗—绿营—新军”；地方看“督抚—藩臬—道府厅州县”。再加上满汉复职、理藩院、内务府、驻防将军，清代官制的轮廓就出来了。</div>
+    <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="搜官名 / 机构 / 品级：军机处、总督、提督、八旗、补子、从一品……"></div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>1</b><span>军机处</span></div>
+    <div class="stat"><b>6</b><span>六部</span></div>
+    <div class="stat"><b>8</b><span>八旗</span></div>
+    <div class="stat"><b>9</b><span>绿营武阶</span></div>
+    <div class="stat"><b>18</b><span>九品十八级</span></div>
+    <div class="stat"><b>6</b><span>督抚藩臬道府</span></div>
+    <div class="stat"><b>1</b><span>理藩院</span></div>
+    <div class="stat"><b>11</b><span>清末新部</span></div>
+  </div>
+
+  <nav class="toolbar" aria-label="图谱章节">
+    <div class="tabs">
+      <button class="active" data-tab="overview">① 总览</button>
+      <button data-tab="central">② 中枢</button>
+      <button data-tab="military">③ 八旗与绿营</button>
+      <button data-tab="local">④ 地方与边疆</button>
+      <button data-tab="rank">⑤ 品级与补服</button>
+      <button data-tab="selection">⑥ 选任与考课</button>
+      <button data-tab="decode">⑦ 官衔拆解</button>
+      <button data-tab="timeline">⑧ 时间轴</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ① 总览 -->
+    <section class="tab active" id="overview">
+      <div class="section-head">
+        <h2>清承明制，但加了满洲特色</h2>
+        <p>清代沿用明代的内阁、六部、都察院、九品十八级与督抚制度，但中枢实权转到军机处，六部行满汉复职，地方督抚正式化，武官则分八旗与绿营两套系统。</p>
+      </div>
+
+      <div class="callout">
+        <b>一句话抓骨架：</b>皇帝之下，内阁是名义中枢，军机处是机要中枢；六部与都察院办行政监察；地方督抚统省，藩臬分司，道府厅州县逐级而下；八旗与绿营分掌京营、驻防和地方军务。
+      </div>
+
+      <div class="flow">
+        <div class="node"><h4>皇帝</h4><p>最终裁决、用人与用兵</p></div>
+        <div class="node"><h4>内阁 / 军机处</h4><p>名义中枢与机要中枢</p></div>
+        <div class="node"><h4>六部 / 都察院 / 寺监</h4><p>行政执行与监察</p></div>
+        <div class="node"><h4>督抚 / 藩臬 / 提督</h4><p>地方文武两条线</p></div>
+        <div class="node"><h4>道府厅州县 / 八旗绿营</h4><p>基层治理与军事驻防</p></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>清代中枢的两个中心 <span class="sub">内阁与军机处</span></h3>
+          <div class="mini-flow">
+            <span class="step hot">内阁</span><span class="arrow">→</span>
+            <span class="step">明发谕旨</span><span class="arrow">→</span>
+            <span class="step">传抄中外</span>
+          </div>
+          <div class="mini-flow">
+            <span class="step hot">军机处</span><span class="arrow">→</span>
+            <span class="step">寄信谕旨</span><span class="arrow">→</span>
+            <span class="step">廷寄直发</span>
+          </div>
+          <p class="note">内阁大学士正一品、协办大学士从一品，名义地位最高；军机大臣无定员、无品级，由大学士、尚书、侍郎等兼充，却因每日承旨而掌握实际机要。</p>
+        </div>
+        <div class="panel">
+          <h3>清代官制的四个标签</h3>
+          <div class="grid">
+            <div class="card blue filterable" data-search="满汉复职 六部 双尚书">
+              <h4>满汉复职</h4>
+              <p>六部、都察院、寺监多设满汉双员，满官权重，汉官升迁相对受限。</p>
+            </div>
+            <div class="card red filterable" data-search="八旗 绿营 双轨 军制">
+              <h4>八旗 + 绿营</h4>
+              <p>八旗兵民合一、驻防全国；绿营以汉兵为主、营制驻守，两者并行。</p>
+            </div>
+            <div class="card gold filterable" data-search="督抚 正式化 地方最高">
+              <h4>督抚正式化</h4>
+              <p>明代督抚多为差遣，清代总督、巡抚成为正式地方最高长官。</p>
+            </div>
+            <div class="card jade filterable" data-search="理藩院 内务府 边疆 皇室">
+              <h4>理藩院与内务府</h4>
+              <p>理藩院管蒙藏回部；内务府管皇室、包衣、宫廷财务与七司三院。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>中枢四阶段 <span class="sub">军机处不是一开始就存在</span></h3>
+        <div class="four-col">
+          <div class="card filterable" data-search="清初 议政王大臣会议 内阁 八旗贵族">
+            <h4>清初</h4>
+            <p>议政王大臣会议 + 内阁 + 六部，八旗贵族共治色彩浓厚。</p>
+          </div>
+          <div class="card filterable" data-search="康熙 南书房 翰林 机要">
+            <h4>康熙</h4>
+            <p>设南书房，选翰林入直，参与机要；议政王大臣会议逐渐被架空。</p>
+          </div>
+          <div class="card filterable" data-search="雍正 军机处 办理军机处 西北用兵">
+            <h4>雍正</h4>
+            <p>因西北用兵设军机处，军机大臣每日承旨，皇权集中达到新高度。</p>
+          </div>
+          <div class="card filterable" data-search="乾隆 军机处 完备 裁撤议政王大臣会议">
+            <h4>乾隆</h4>
+            <p>军机处制度完备，议政王大臣会议被裁撤；军机处成为事实上的最高机要机构。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout gold">
+        <b>最容易误解的一点：</b>“内阁大学士”品级最高，但不一定最有实权；“军机大臣”没有正式品级，却常是实际上的宰辅。看清代权力，要同时看官阶、兼官、差遣和皇帝信任。
+      </div>
+    </section>
+
+    <!-- ② 中枢 -->
+    <section class="tab" id="central">
+      <div class="section-head">
+        <h2>中枢：内阁、军机处、六部、理藩院、内务府</h2>
+        <p>清代中枢的正式机构与机要机构并存：内阁、六部、都察院是外朝主干；军机处是机要核心；理藩院、内务府、宗人府则处理边疆、皇室与皇族事务。</p>
+      </div>
+
+      <div class="panel">
+        <h3>中枢总树</h3>
+        <pre class="tree"><b>皇帝</b>
+├─ <b>内阁</b>  … 名义中枢
+│   ├─ 大学士 <u>正一品</u>  … 三殿三阁：保和殿、文华殿、武英殿、体仁阁、文渊阁、东阁
+│   ├─ 协办大学士 <u>从一品</u>
+│   └─ 内阁学士 <u>从二品</u>  … 兼礼部侍郎衔
+├─ <b>军机处</b>  … 机要中枢，无专署、无定员、无品级
+│   ├─ 军机大臣  … 由大学士、尚书、侍郎、京堂兼充
+│   └─ 军机章京  … 满汉各十六人，分两班
+├─ <b>六部</b>  … 满汉双尚书、满汉左右侍郎
+│   ├─ 吏部：文官铨选、处分、封勋
+│   ├─ 户部：财政、民政、漕运、盐课
+│   ├─ 礼部：礼仪、科举、祭祀、外交
+│   ├─ 兵部：武选、军政、驿站、武举
+│   ├─ 刑部：刑名审谳
+│   └─ 工部：营造、水利、军器
+├─ <b>都察院</b>  … 左都御史、左副都御史、科道
+├─ <b>理藩院</b>  … 蒙、藏、回部事务
+├─ <b>内务府</b>  … 皇室财务、包衣、七司三院
+├─ <b>宗人府</b>  … 皇族宗室、觉罗
+├─ <b>寺监</b>  … 通政司、大理寺、翰林院、詹事府、国子监、钦天监、太医院
+└─ <b>清末新机构</b>  … 总理衙门→外务部、度支部、陆军部、学部、邮传部、资政院、责任内阁</pre>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>内阁 <span class="sub">名义上的最高中枢</span></h3>
+          <p>大学士 <span class="rankline">正一品</span>；协办大学士 <span class="rankline">从一品</span>；内阁学士 <span class="rankline">从二品</span>。三殿三阁：保和殿、文华殿、武英殿、体仁阁、文渊阁、东阁。</p>
+          <p>掌拟定谕旨、票拟、修史、典礼等；但军机处设立后，机要权转归军机处，内阁更多承担名义与例行事务。</p>
+          <span class="tag blue">正一品</span><span class="tag">三殿三阁</span><span class="tag">明发谕旨</span>
+        </div>
+        <div class="panel">
+          <h3>军机处 <span class="sub">实际机要核心</span></h3>
+          <p>雍正年间因西北用兵设立，后成常设。军机大臣 <span class="rankline">无定员、无品级</span>，由皇帝从大学士、尚书、侍郎、京堂中简派；军机章京满汉各十六人，分两班。</p>
+          <p>掌谕旨、军报、人事、财政、外交等机要，每日入直承旨。其权力不来自官阶，而来自“天天见皇帝”。</p>
+          <span class="tag red">无专署</span><span class="tag">无定员</span><span class="tag">寄信谕旨</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card filterable" data-search="六部 满汉双尚书 尚书 从一品 侍郎 正二品 吏户礼兵刑工">
+          <h4>六部 · 满汉复职</h4>
+          <p>吏、户、礼、兵、刑、工六部，各设满汉尚书、满汉左右侍郎。尚书 <span class="rankline">从一品</span>；侍郎 <span class="rankline">正二品</span>；郎中 <span class="rankline">正五品</span>；员外郎 <span class="rankline">从五品</span>；主事 <span class="rankline">正六品</span>。</p>
+          <p>满汉复职使同一衙门有满汉两套长官，满官在清初权重更大；清末官制改革后，六部格局被新部取代。</p>
+          <span class="tag blue">满汉双尚书</span><span class="tag">从一品</span>
+        </div>
+        <div class="card filterable" data-search="都察院 左都御史 从一品 左副都御史 正三品 给事中 监察御史 科道">
+          <h4>都察院 · 监察与言路</h4>
+          <p>左都御史 <span class="rankline">从一品</span>；左副都御史 <span class="rankline">正三品</span>；给事中 <span class="rankline">正五品</span>；监察御史 <span class="rankline">从五品</span>。</p>
+          <p>掌纠劾、监察、审录与言事；科道官仍是皇帝控制官僚系统的重要工具。</p>
+          <span class="tag blue">科道</span><span class="tag">监察</span>
+        </div>
+        <div class="card red filterable" data-search="理藩院 蒙古 西藏 回部 尚书 从一品 侍郎 正二品">
+          <h4>理藩院 · 边疆与民族事务</h4>
+          <p>掌蒙、藏、回部事务，管理盟旗、喇嘛、朝贡、封爵、驿站与边贸。尚书 <span class="rankline">从一品</span>，左右侍郎 <span class="rankline">正二品</span>。</p>
+          <p>清代处理蒙古、西藏、新疆等事务的核心机构，清末改为理藩部，是理解清代“多元边疆治理”的钥匙。</p>
+          <span class="tag red">蒙藏回部</span><span class="tag">盟旗</span><span class="tag">朝贡</span>
+        </div>
+        <div class="card red filterable" data-search="内务府 总管大臣 七司三院 包衣 上驷院 武备院 奉宸院">
+          <h4>内务府 · 皇室与宫廷</h4>
+          <p>总管大臣 <span class="rankline">无定员，由满族王公大臣兼充</span>，品级视本官。下设七司三院：广储、会计、掌仪、都虞、慎刑、营造、庆丰七司；上驷、武备、奉宸三院。</p>
+          <p>管理皇室财务、宫廷事务、包衣、织造、关税、盐政等，是清代皇室的“大管家”，性质不同于明代二十四衙门。</p>
+          <span class="tag red">包衣</span><span class="tag">七司三院</span><span class="tag">皇室财务</span>
+        </div>
+        <div class="card purple filterable" data-search="宗人府 宗令 宗正 宗人 皇族 宗室 觉罗 黄带子 红带子">
+          <h4>宗人府 · 皇族事务</h4>
+          <p>宗令由亲王、郡王等充任，左、右宗正与左、右宗人分掌宗室、觉罗事务。宗室腰束黄带，觉罗腰束红带，故有“黄带子”“红带子”之称。</p>
+          <p>掌皇族谱牒、封爵、赏罚、祭祀与家庭事务，是清代皇族管理的专门机构。</p>
+          <span class="tag purple">宗室</span><span class="tag">觉罗</span><span class="tag">皇族</span>
+        </div>
+        <div class="card purple filterable" data-search="通政司 大理寺 翰林院 詹事府 国子监 钦天监 太医院 寺监">
+          <h4>寺监 · 承明制的专业机构</h4>
+          <p><span class="key">通政司</span>掌章奏；<span class="key">大理寺</span>掌复审；<span class="key">翰林院</span>掌文翰、史册、经筵；<span class="key">詹事府</span>辅东宫；<span class="key">国子监</span>掌教育；<span class="key">钦天监</span>掌天文历法；<span class="key">太医院</span>掌医药。</p>
+          <p>这些机构多沿明制，但同样实行满汉复职，清末新政中又有裁并改设。</p>
+          <span class="tag purple">翰林院</span><span class="tag">大理寺</span><span class="tag">国子监</span>
+        </div>
+        <div class="card gold filterable" data-search="盛京五部 盛京将军 东北 户礼兵刑工">
+          <h4>盛京五部 · 留都官制</h4>
+          <p>清入关后盛京（今沈阳）保留户、礼、兵、刑、工五部与盛京将军等机构，管理东北旗务、民政与陵寝。</p>
+          <p>1907 年东三省改制，设东三省总督与奉天、吉林、黑龙江巡抚，旧将军体制被行省体制取代。</p>
+          <span class="tag gold">盛京</span><span class="tag">东三省</span>
+        </div>
+        <div class="card gold filterable" data-search="南书房 康熙 翰林 机要 军机处前身">
+          <h4>南书房 · 康熙的机要秘书班子</h4>
+          <p>康熙选翰林入直南书房，参与机要、起草谕旨、侍从顾问，是军机处之前皇帝身边的机要机构。</p>
+          <p>军机处设立后，南书房的政治地位下降，但仍保留文翰侍从职能。</p>
+          <span class="tag gold">康熙</span><span class="tag">翰林</span><span class="tag">机要</span>
+        </div>
+      </div>
+
+      <div class="callout jade">
+        <b>两组容易混淆的机构：</b>内阁是“名义中枢”，军机处是“机要中枢”；理藩院管边疆民族，内务府管皇室宫廷。前者是国家行政，后者是皇帝家务，但在清代政治中都极重要。
+      </div>
+    </section>
+
+    <!-- ③ 八旗与绿营 -->
+    <section class="tab" id="military">
+      <div class="section-head">
+        <h2>武官：八旗、绿营、驻防与新军</h2>
+        <p>清代军制是双轨制：八旗是旗籍世兵，分京营与驻防；绿营是汉兵为主的经制军，驻守各省。清末又编练新军，出现镇、协、标、营等新编制。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>八旗系统 <span class="sub">满洲、蒙古、汉军八旗</span></h3>
+          <div class="mini-flow">
+            <span class="step hot">固山（旗）</span><span class="arrow">→</span>
+            <span class="step">甲喇</span><span class="arrow">→</span>
+            <span class="step">牛录</span>
+          </div>
+          <dl class="kv">
+            <dt>都统</dt><dd>八旗最高长官，从一品；副都统正二品。</dd>
+            <dt>参领</dt><dd>甲喇章京，正三品；佐领正四品。</dd>
+            <dt>牛录</dt><dd>约三百人，是八旗基层军政单位。</dd>
+            <dt>分类</dt><dd>满洲八旗、蒙古八旗、汉军八旗；又有禁旅八旗与驻防八旗。</dd>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>绿营系统 <span class="sub">汉兵为主的经制军</span></h3>
+          <div class="mini-flow">
+            <span class="step hot">提督</span><span class="arrow">→</span>
+            <span class="step">总兵</span><span class="arrow">→</span>
+            <span class="step">副将</span><span class="arrow">→</span>
+            <span class="step">参将</span><span class="arrow">→</span>
+            <span class="step">游击</span>
+          </div>
+          <dl class="kv">
+            <dt>提督</dt><dd>从一品，一省绿营最高武官，但受总督、巡抚节制。</dd>
+            <dt>总兵</dt><dd>正二品，镇守一镇；副将从二品，参将正三品。</dd>
+            <dt>中层</dt><dd>游击从三品，都司正四品，守备正五品。</dd>
+            <dt>基层</dt><dd>千总正六品，把总正七品，外委为额外委用。</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card filterable" data-search="八旗 都统 副都统 参领 佐领 牛录 满蒙汉">
+          <h4>八旗 · 兵民合一</h4>
+          <p>八旗既是军事组织，也是户籍与社会组织。都统 <span class="rankline">从一品</span>；副都统 <span class="rankline">正二品</span>；参领 <span class="rankline">正三品</span>；佐领 <span class="rankline">正四品</span>。</p>
+          <p>满洲、蒙古、汉军各八旗；入关后分禁旅八旗（京营）与驻防八旗（各地）。</p>
+          <span class="tag red">旗籍</span><span class="tag">世兵</span><span class="tag">驻防</span>
+        </div>
+        <div class="card filterable" data-search="禁旅八旗 京营 侍卫处 前锋营 护军营 步军营 火器营 健锐营">
+          <h4>禁旅八旗 · 京师宿卫</h4>
+          <p>包括骁骑营、前锋营、护军营、步军营、火器营、健锐营等，负责京师宿卫、仪仗与应急作战。</p>
+          <p>领侍卫内大臣 <span class="rankline">正一品</span>；内大臣 <span class="rankline">从一品</span>；前锋统领、护军统领 <span class="rankline">正二品</span>。</p>
+          <span class="tag red">京师</span><span class="tag">宿卫</span>
+        </div>
+        <div class="card filterable" data-search="驻防八旗 将军 都统 副都统 盛京 吉林 黑龙江 伊犁">
+          <h4>驻防八旗 · 将军与都统</h4>
+          <p>八旗驻防全国要地，设将军、都统、副都统等。盛京、吉林、黑龙江、伊犁、江宁、杭州、广州、荆州、成都等地均设驻防。</p>
+          <p>将军为驻防最高长官，品秩视地区与兼衔，多由满洲重臣充任；伊犁将军尤为显赫。</p>
+          <span class="tag red">驻防将军</span><span class="tag">八旗</span>
+        </div>
+        <div class="card filterable" data-search="绿营 提督 总兵 副将 参将 游击 都司 守备 千总 把总">
+          <h4>绿营 · 营制驻守</h4>
+          <p>提督 <span class="rankline">从一品</span>；总兵 <span class="rankline">正二品</span>；副将 <span class="rankline">从二品</span>；参将 <span class="rankline">正三品</span>；游击 <span class="rankline">从三品</span>；都司 <span class="rankline">正四品</span>；守备 <span class="rankline">正五品</span>；千总 <span class="rankline">正六品</span>；把总 <span class="rankline">正七品</span>。</p>
+          <p>绿营分驻各省，受总督、巡抚节制；清末逐渐被新军取代。</p>
+          <span class="tag gold">绿营</span><span class="tag">提督</span><span class="tag">总兵</span>
+        </div>
+        <div class="card filterable" data-search="步军统领 九门提督 五城御史 京师治安">
+          <h4>步军统领衙门 · 九门提督</h4>
+          <p>步军统领俗称“九门提督”，<span class="rankline">从一品</span>，掌京师内城九门门禁、巡捕、治安与部分司法。</p>
+          <p>五城御史分掌京师外城治安，是京师基层治理的重要机构。</p>
+          <span class="tag gold">京师治安</span><span class="tag">九门提督</span>
+        </div>
+        <div class="card filterable" data-search="新军 北洋 陆军部 练兵处 军咨府 镇 协 标 营 队 排 棚">
+          <h4>清末新军 · 从八旗绿营到近代陆军</h4>
+          <p>1903 设练兵处，1906 改兵部为陆军部，1909 设军咨府。新军编制：镇（师）、协（旅）、标（团）、营、队（连）、排、棚（班）。</p>
+          <p>北洋六镇最著名；军官多出自武备学堂、留学日本士官学校，与传统八旗绿营完全不同。</p>
+          <span class="tag jade">新军</span><span class="tag">北洋六镇</span><span class="tag">陆军部</span>
+        </div>
+        <div class="card filterable" data-search="武举 八旗世袭 军功 侍卫 蓝翎 花翎">
+          <h4>武官来源</h4>
+          <p>八旗世袭、绿营行伍、武举、军功、侍卫、荫叙并存。清末新军军官则多来自军事学堂与留学。</p>
+          <p>侍卫处、銮仪卫等也是旗人子弟的重要进身之阶；花翎、蓝翎、黄马褂是恩赏与荣誉，不是品级本身。</p>
+          <span class="tag jade">武举</span><span class="tag">军功</span><span class="tag">侍卫</span>
+        </div>
+        <div class="card filterable" data-search="兵部 陆军部 海军部 海军 巡洋舰队 长江舰队">
+          <h4>从兵部到陆军部、海军部</h4>
+          <p>传统兵部掌武选、军政、驿站、武举；清末改设陆军部，另设海军部与军咨府。</p>
+          <p>1910 年设海军部，编巡洋舰队、长江舰队，是清代军事近代化的重要一步。</p>
+          <span class="tag jade">陆军部</span><span class="tag">海军部</span><span class="tag">军咨府</span>
+        </div>
+      </div>
+
+      <div class="callout red">
+        <b>八旗与绿营的关键区别：</b>八旗是旗籍世兵，兵民合一，分京营与驻防；绿营是汉兵为主的经制军，按营驻守各省。提督虽为从一品，仍受总督、巡抚节制；八旗驻防将军则另有体系。
+      </div>
+    </section>
+
+    <!-- ④ 地方与边疆 -->
+    <section class="tab" id="local">
+      <div class="section-head">
+        <h2>地方与边疆：督抚、藩臬、道府厅州县，以及将军、大臣、盟旗</h2>
+        <p>清代地方制度把明代的督抚差遣正式化，形成“督抚—藩臬—道—府厅州县”的主干；边疆则另有将军、办事大臣、盟旗、伯克与驻藏大臣。</p>
+      </div>
+
+      <div class="panel">
+        <h3>地方主干 <span class="sub">省—道—府/厅/州—县</span></h3>
+        <div class="flow">
+          <div class="node"><h4>总督 / 巡抚</h4><p>一省或数省最高长官</p></div>
+          <div class="node"><h4>布政使 / 按察使</h4><p>民政财政、司法监察</p></div>
+          <div class="node"><h4>道员</h4><p>分守、分巡、兵备、河务、粮储</p></div>
+          <div class="node"><h4>府 / 直隶厅 / 直隶州</h4><p>中层行政</p></div>
+          <div class="node"><h4>县 / 散厅 / 散州</h4><p>基层亲民官</p></div>
+        </div>
+        <p class="note">提督与学政另成一条线：提督掌绿营军务，学政掌科举考试；两者都与督抚、藩臬有交集，但不属于同一行政层级。</p>
+      </div>
+
+      <div class="grid">
+        <div class="card filterable" data-search="总督 从一品 兵部尚书 都察院右都御史 地方最高 军务 粮饷">
+          <h4>总督 · 从一品</h4>
+          <p>管一省或数省，偏重军政与统筹，例加兵部尚书兼都察院右都御史衔。若加大学士，地位更崇。</p>
+          <p>总督不是固定正一品；其“从一品”来自加衔后的定例，实权则看辖区、兼务与皇帝信任。</p>
+          <span class="tag blue">从一品</span><span class="tag">数省</span><span class="tag">军政</span>
+        </div>
+        <div class="card filterable" data-search="巡抚 正二品 兵部侍郎 都察院右副都御史 一省 民政">
+          <h4>巡抚 · 正二品</h4>
+          <p>管一省民政、财政、军务与监察，例加兵部侍郎兼都察院右副都御史衔。与总督同城时，常形成督抚并立、互相牵制的格局。</p>
+          <span class="tag blue">正二品</span><span class="tag">一省</span>
+        </div>
+        <div class="card filterable" data-search="提督 从一品 绿营 武官 节制">
+          <h4>提督 · 从一品</h4>
+          <p>一省绿营最高武官，掌本省绿营操练、驻防、作战；但受总督、巡抚节制，不能独断军务。</p>
+          <span class="tag gold">从一品</span><span class="tag">绿营</span>
+        </div>
+        <div class="card filterable" data-search="学政 提督学政 科举 三年 翰林 进士 提学使">
+          <h4>学政 · 科举与学校</h4>
+          <p>提督学政由进士出身的翰林、部属等简任，品级视本官，三年一任，主持院试、岁科考试、选拔生员。</p>
+          <p>清末改设提学使，归入新式教育行政体系。</p>
+          <span class="tag jade">科举</span><span class="tag">院试</span><span class="tag">三年一任</span>
+        </div>
+        <div class="card filterable" data-search="布政使 从二品 藩司 民政 财政">
+          <h4>布政使 · 从二品</h4>
+          <p>俗称“藩司”，掌一省民政、财政、户籍、赋税、官员考核与上供，是巡抚之下最重要的民政长官。</p>
+          <span class="tag blue">从二品</span><span class="tag">藩司</span>
+        </div>
+        <div class="card filterable" data-search="按察使 正三品 臬司 司法 监察 驿传">
+          <h4>按察使 · 正三品</h4>
+          <p>俗称“臬司”，掌一省刑名、按劾、审录、驿传与监察，是省级司法与监察长官。</p>
+          <span class="tag blue">正三品</span><span class="tag">臬司</span>
+        </div>
+        <div class="card filterable" data-search="道员 正四品 分守道 分巡道 兵备道 河务道 粮储道 海关道">
+          <h4>道员 · 正四品</h4>
+          <p>清代道员成为正式官职，分守道、分巡道、兵备道、河务道、粮储道、海关道等，介于省与府之间。</p>
+          <p>有的道员加按察使衔，可节制府州县与绿营；清末海关道、巡警道、劝业道等新道出现。</p>
+          <span class="tag jade">正四品</span><span class="tag">分守分巡</span>
+        </div>
+        <div class="card filterable" data-search="知府 从四品 同知 正五品 通判 正六品 府">
+          <h4>府 · 知府从四品</h4>
+          <p>知府 <span class="rankline">从四品</span>；同知 <span class="rankline">正五品</span>；通判 <span class="rankline">正六品</span>。府是省与州县之间的重要行政层。</p>
+          <span class="tag blue">从四品</span><span class="tag">府</span>
+        </div>
+        <div class="card filterable" data-search="直隶州 知州 正五品 属州 知州 从五品 州同 从六品 州判 从七品">
+          <h4>州 · 直隶州与属州</h4>
+          <p>直隶州知州 <span class="rankline">正五品</span>，地位视府；属州知州 <span class="rankline">从五品</span>，地位视县。州同 <span class="rankline">从六品</span>，州判 <span class="rankline">从七品</span>。</p>
+          <span class="tag blue">直隶州</span><span class="tag">属州</span>
+        </div>
+        <div class="card filterable" data-search="厅 直隶厅 散厅 同知 通判 清代新设">
+          <h4>厅 · 清代新设</h4>
+          <p>厅分直隶厅与散厅，长官多为同知或通判，多设于边疆、要地、少数民族地区或新开发地区。</p>
+          <p>厅是清代地方行政的特色层级，补充了府州县体系的不足。</p>
+          <span class="tag jade">直隶厅</span><span class="tag">散厅</span>
+        </div>
+        <div class="card filterable" data-search="知县 正七品 县丞 正八品 主簿 正九品 典史 未入流">
+          <h4>县 · 知县正七品</h4>
+          <p>知县 <span class="rankline">正七品</span>；县丞 <span class="rankline">正八品</span>；主簿 <span class="rankline">正九品</span>；典史 <span class="rankline">未入流</span>。</p>
+          <p>知县是亲民官，掌赋税、诉讼、教化、治安、赈济与地方公共事务。</p>
+          <span class="tag blue">正七品</span><span class="tag">亲民官</span>
+        </div>
+        <div class="card filterable" data-search="漕运总督 河道总督 盐政 织造 税关 专门官">
+          <h4>专门官 · 漕运、河务、盐政、织造</h4>
+          <p>漕运总督管八省漕运；河道总督管河工；盐政、织造、税关分掌盐课、宫廷织造与关税。</p>
+          <p>这些是清代地方行政中的“专门系统”，常与督抚、内务府、户部交叠。</p>
+          <span class="tag gold">漕运</span><span class="tag">河务</span><span class="tag">盐政</span>
+        </div>
+        <div class="card filterable" data-search="保甲 里甲 乡约 团练 巡警 基层治理">
+          <h4>基层治理 · 保甲、里甲、乡约、团练</h4>
+          <p>保甲负责治安与户口，里甲负责赋役催征，乡约负责教化调解，团练为地方自卫武装。</p>
+          <p>清末推行巡警、地方自治、学堂与商会，基层治理结构开始近代化。</p>
+          <span class="tag jade">保甲</span><span class="tag">乡约</span><span class="tag">团练</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>边疆治理 <span class="sub">将军、大臣、盟旗、伯克、土司</span></h3>
+        <div class="grid">
+          <div class="card filterable" data-search="东北 盛京将军 吉林将军 黑龙江将军 东三省 1907">
+            <h4>东北 · 三将军到东三省</h4>
+            <p>盛京、吉林、黑龙江将军分掌东北军政；1907 年改设东三省总督与奉天、吉林、黑龙江巡抚，正式行省化。</p>
+            <span class="tag gold">盛京将军</span><span class="tag">东三省</span>
+          </div>
+          <div class="card filterable" data-search="蒙古 盟旗 札萨克 盟长 理藩院 王公">
+            <h4>蒙古 · 盟旗制度</h4>
+            <p>以旗为基本单位，札萨克世袭，盟长协调会盟；理藩院管理封爵、朝贡、喇嘛与边贸。蒙古王公另有亲王、郡王、贝勒、贝子、台吉等爵。</p>
+            <span class="tag gold">盟旗</span><span class="tag">札萨克</span>
+          </div>
+          <div class="card filterable" data-search="新疆 伊犁将军 参赞大臣 办事大臣 领队大臣 伯克 1884 新疆省">
+            <h4>新疆 · 伊犁将军与伯克</h4>
+            <p>1762 设伊犁将军统辖新疆军政，下设参赞、办事、领队大臣；南疆保留伯克制度。1884 年新疆建省，设巡抚。</p>
+            <span class="tag gold">伊犁将军</span><span class="tag">伯克</span><span class="tag">新疆省</span>
+          </div>
+          <div class="card filterable" data-search="西藏 驻藏大臣 达赖 班禅 噶厦 金瓶掣签">
+            <h4>西藏 · 驻藏大臣与噶厦</h4>
+            <p>清设驻藏大臣代表中央监督西藏事务，与达赖、班禅、噶厦共同治理；金瓶掣签制度用于确认转世灵童。</p>
+            <span class="tag gold">驻藏大臣</span><span class="tag">金瓶掣签</span>
+          </div>
+          <div class="card filterable" data-search="西南 土司 改土归流 雍正">
+            <h4>西南 · 土司与改土归流</h4>
+            <p>西南保留土司世袭制度，雍正以后大规模改土归流，设府厅州县，纳入流官体系。</p>
+            <span class="tag jade">土司</span><span class="tag">改土归流</span>
+          </div>
+          <div class="card filterable" data-search="台湾 1684 台湾府 1885 台湾省 巡抚">
+            <h4>台湾 · 从府到省</h4>
+            <p>1684 设台湾府，隶福建省；1885 年台湾建省，设台湾巡抚，成为清末海防与新政的重要区域。</p>
+            <span class="tag jade">台湾府</span><span class="tag">台湾省</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <b>清代地方的关键词：</b>督抚正式化、藩臬分司、道员实官化、府厅州县多层化、边疆特殊化。与明代相比，清代地方层级更整齐，边疆治理也更制度化。
+      </div>
+    </section>
+
+    <!-- ⑤ 品级与补服 -->
+    <section class="tab" id="rank">
+      <div class="section-head">
+        <h2>品级与补服：九品十八级，顶戴补子各有讲究</h2>
+        <p>清代文、武官都按正从九品分十八级，未入流另算。补服上的禽兽和顶戴上的顶珠，是最直观的品级标志；但顶珠材质前后有调整。</p>
+      </div>
+
+      <div class="callout gold">
+        <b>先看两套符号：</b>文官补子用禽，武官补子用兽；正从同品通常同补。顶戴顶珠则用材质区分品级，花翎、蓝翎是额外恩赏，不等于品级。
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>品级</th><th>文官代表</th><th>武官代表</th><th>地方代表</th><th>补子（文/武）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rank">正一品</td><td>太师、太傅、太保；内阁大学士；领侍卫内大臣</td><td>领侍卫内大臣</td><td>—</td><td>仙鹤 / 麒麟</td></tr>
+            <tr><td class="rank">从一品</td><td>少师、少傅、少保；太子三师；协办大学士；六部尚书；左都御史；内大臣；八旗都统</td><td>提督、八旗都统、内大臣</td><td>总督（加兵部尚书衔）</td><td>仙鹤 / 麒麟</td></tr>
+            <tr><td class="rank">正二品</td><td>太子三少；六部侍郎；内务府总管大臣；八旗副都统</td><td>总兵、八旗副都统</td><td>巡抚（加兵部侍郎衔）</td><td>锦鸡 / 狮子</td></tr>
+            <tr><td class="rank">从二品</td><td>内阁学士；翰林院掌院学士</td><td>副将</td><td>布政使</td><td>锦鸡 / 狮子</td></tr>
+            <tr><td class="rank">正三品</td><td>左副都御史；通政使；大理寺卿；太常寺卿</td><td>参将</td><td>按察使</td><td>孔雀 / 豹</td></tr>
+            <tr><td class="rank">从三品</td><td>光禄寺卿；太仆寺卿</td><td>游击</td><td>盐运使</td><td>孔雀 / 豹</td></tr>
+            <tr><td class="rank">正四品</td><td>鸿胪寺卿；大理寺少卿；通政使司副使</td><td>都司、佐领</td><td>道员</td><td>云雁 / 虎</td></tr>
+            <tr><td class="rank">从四品</td><td>国子监祭酒；翰林院侍读/侍讲学士</td><td>城门领</td><td>知府</td><td>云雁 / 虎</td></tr>
+            <tr><td class="rank">正五品</td><td>六部郎中；给事中；钦天监正；太医院使</td><td>守备</td><td>同知、直隶州知州</td><td>白鹇 / 熊</td></tr>
+            <tr><td class="rank">从五品</td><td>六部员外郎；监察御史</td><td>—</td><td>知州</td><td>白鹇 / 熊</td></tr>
+            <tr><td class="rank">正六品</td><td>六部主事；国子监司业</td><td>千总</td><td>通判</td><td>鹭鸶 / 彪</td></tr>
+            <tr><td class="rank">从六品</td><td>翰林院修撰；布政司经历</td><td>—</td><td>州同</td><td>鹭鸶 / 彪</td></tr>
+            <tr><td class="rank">正七品</td><td>翰林院编修；大理寺评事</td><td>把总</td><td>知县</td><td>鸂鶒 / 犀牛</td></tr>
+            <tr><td class="rank">从七品</td><td>翰林院检讨；中书舍人</td><td>—</td><td>州判</td><td>鸂鶒 / 犀牛</td></tr>
+            <tr><td class="rank">正八品</td><td>县丞、教谕</td><td>—</td><td>县丞</td><td>鹌鹑 / 犀牛</td></tr>
+            <tr><td class="rank">从八品</td><td>训导</td><td>—</td><td>—</td><td>鹌鹑 / 犀牛</td></tr>
+            <tr><td class="rank">正九品</td><td>主簿</td><td>—</td><td>主簿</td><td>练雀 / 海马</td></tr>
+            <tr><td class="rank">从九品</td><td>巡检、吏目</td><td>—</td><td>巡检、吏目</td><td>练雀 / 海马</td></tr>
+            <tr><td class="rank">未入流</td><td>—</td><td>—</td><td>典史、驿丞、河泊所官</td><td>无补子</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>顶戴 · 顶珠 <span class="sub">常见定例</span></h3>
+          <p><span class="dot" style="background:#c62828"></span>一品：红宝石；雍正以后一品多用红珊瑚。</p>
+          <p><span class="dot" style="background:#e76f51"></span>二品：珊瑚。</p>
+          <p><span class="dot" style="background:#284b9b"></span>三品：蓝宝石。</p>
+          <p><span class="dot" style="background:#2f6f8f"></span>四品：青金石。</p>
+          <p><span class="dot" style="background:#cfd8e3"></span>五品：水晶。</p>
+          <p><span class="dot" style="background:#f2efe8"></span>六品：砗磲。</p>
+          <p><span class="dot" style="background:#c9a227"></span>七品：素金。</p>
+          <p><span class="dot" style="background:#9c8a55"></span>八品：阴文镂花金。</p>
+          <p><span class="dot" style="background:#d9b96a"></span>九品：阳文镂花金。</p>
+          <p class="note">顶珠材质与形制前后有调整，以上为常见定例；花翎、蓝翎是恩赏，不是品级。</p>
+        </div>
+        <div class="panel">
+          <h3>补服 · 文禽武兽 <span class="sub">最直观的品级符号</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>品级</th><th>文官补子</th><th>武官补子</th></tr></thead>
+              <tbody>
+                <tr><td>一品</td><td>仙鹤</td><td>麒麟</td></tr>
+                <tr><td>二品</td><td>锦鸡</td><td>狮子</td></tr>
+                <tr><td>三品</td><td>孔雀</td><td>豹</td></tr>
+                <tr><td>四品</td><td>云雁</td><td>虎</td></tr>
+                <tr><td>五品</td><td>白鹇</td><td>熊</td></tr>
+                <tr><td>六品</td><td>鹭鸶</td><td>彪</td></tr>
+                <tr><td>七品</td><td>鸂鶒</td><td>犀牛</td></tr>
+                <tr><td>八品</td><td>鹌鹑</td><td>犀牛</td></tr>
+                <tr><td>九品</td><td>练雀</td><td>海马</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">补子按品级缝在补服上，正从同品通常同补；宗室、王公、侍卫等另有专用补子与服色。</p>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="card filterable" data-search="花翎 孔雀翎 三眼 双眼 单眼 蓝翎 赏戴">
+          <h4>花翎与蓝翎</h4>
+          <p>花翎为孔雀翎，有三眼、双眼、单眼之分；蓝翎为鹖羽。花翎多用于恩赏、军功与特殊身份，不是品级本身。</p>
+          <span class="tag purple">三眼花翎</span><span class="tag">赏戴</span>
+        </div>
+        <div class="card filterable" data-search="黄马褂 紫禁城骑马 赏穿 四团龙褂 荣誉">
+          <h4>恩赏与荣誉</h4>
+          <p>赏穿黄马褂、紫禁城骑马、赏用紫缰、赏戴花翎、赏加宫保衔等，都是皇帝给予的荣誉与特权，能显著提高政治地位。</p>
+          <span class="tag gold">黄马褂</span><span class="tag">紫禁城骑马</span>
+        </div>
+        <div class="card filterable" data-search="世袭 铁帽子王 宗室爵 功臣爵 公侯伯子男">
+          <h4>爵位 · 宗室与功臣</h4>
+          <p>宗室爵有亲王、郡王、贝勒、贝子、镇国公、辅国公、将军等；功臣爵有公、侯、伯、子、男、轻车都尉、骑都尉、云骑尉、恩骑尉。世袭罔替者俗称“铁帽子王”。</p>
+          <span class="tag purple">宗室爵</span><span class="tag">功臣爵</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ 选任与考课 -->
+    <section class="tab" id="selection">
+      <div class="section-head">
+        <h2>选任与考课：科举、满汉复职、捐纳、京察大计</h2>
+        <p>清代文官以科举为正途，但满汉复职、捐纳、荫叙、笔帖式、侍卫等通道并行；武官有八旗世袭、绿营行伍、武举、军功与新军学堂。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>文官路径</h3>
+          <div class="mini-flow">
+            <span class="step hot">童试</span><span class="arrow">→</span>
+            <span class="step">生员</span><span class="arrow">→</span>
+            <span class="step">乡试·举人</span><span class="arrow">→</span>
+            <span class="step">会试·贡士</span><span class="arrow">→</span>
+            <span class="step">殿试·进士</span>
+          </div>
+          <dl class="kv">
+            <dt>正途</dt><dd>进士、举人、贡生等；翰林、科道、部院多由此出。</dd>
+            <dt>满汉复职</dt><dd>同一官缺分满缺、汉缺、蒙古缺、汉军缺，满官可选范围更大。</dd>
+            <dt>捐纳</dt><dd>用钱粮捐官、捐衔、捐封典，乾隆以后泛滥，可获实官或候选资格。</dd>
+            <dt>荫叙</dt><dd>高官、功臣子弟可荫官或入监；旗人另有笔帖式、侍卫等途径。</dd>
+            <dt>翻译科</dt><dd>满、蒙、汉文翻译考试，是旗人入仕的重要补充。</dd>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>武官路径</h3>
+          <div class="mini-flow">
+            <span class="step hot">八旗世袭</span><span class="arrow">→</span>
+            <span class="step">绿营行伍</span><span class="arrow">→</span>
+            <span class="step">武举</span><span class="arrow">→</span>
+            <span class="step">军功升授</span><span class="arrow">→</span>
+            <span class="step">新军学堂</span>
+          </div>
+          <dl class="kv">
+            <dt>八旗</dt><dd>旗籍世兵，佐领、参领、都统等可世袭或承袭。</dd>
+            <dt>绿营</dt><dd>从兵丁、外委逐级升把总、千总、守备、都司、游击、参将、副将、总兵、提督。</dd>
+            <dt>武举</dt><dd>分乡试、会试，中试者授武职，是汉人武官的重要正途。</dd>
+            <dt>军功</dt><dd>战功可升授、加衔、赏翎、封爵；清末湘军、淮军、北洋新军由此崛起。</dd>
+            <dt>侍卫</dt><dd>满洲子弟常由侍卫入仕，外放可迅速升迁。</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card filterable" data-search="京察 大计 考课 三年 京官 外官">
+          <h4>京察与大计</h4>
+          <p>京察考京官，大计考外官，通常三年一次（雍正后京察改为三年）。按守、才、政、年四格与贪、酷、疲软、不谨等项处置。</p>
+          <span class="tag blue">京察</span><span class="tag">大计</span>
+        </div>
+        <div class="card filterable" data-search="引见 陛见 皇帝 见面 授官">
+          <h4>引见 · 皇帝亲自看人</h4>
+          <p>官员授职、升调、京察卓异等，常需引见。皇帝借见面观察仪表、应对与能力，是清代用人权高度集中的表现。</p>
+          <span class="tag blue">引见</span><span class="tag">陛见</span>
+        </div>
+        <div class="card filterable" data-search="密考 年终密考 督抚 属官 密折">
+          <h4>密考与密折</h4>
+          <p>督抚、将军等对属下官员进行年终密考，密折直达皇帝；地方大员也可用密折报告政情、军情与人事。</p>
+          <p>密折制度与军机处配合，使皇帝能绕过常规文书系统直接掌握地方动态。</p>
+          <span class="tag red">密折</span><span class="tag">年终密考</span>
+        </div>
+        <div class="card filterable" data-search="议叙 议处 处分 加级 记录 罚俸 降级 革职">
+          <h4>议叙与议处</h4>
+          <p>有功则议叙，给予加级、记录、赏翎、升用；有过则议处，给予罚俸、降级、革职、交部议处等处分。</p>
+          <span class="tag gold">议叙</span><span class="tag">议处</span>
+        </div>
+        <div class="card filterable" data-search="回避 丁忧 终养 守制 起复">
+          <h4>回避、丁忧、终养</h4>
+          <p>亲属回避、地区回避；父母丧守制丁忧；官员可申请终养父母；期满起复。制度设计用于减少地方势力盘结与维护伦理秩序。</p>
+          <span class="tag jade">回避</span><span class="tag">丁忧</span><span class="tag">终养</span>
+        </div>
+        <div class="card filterable" data-search="废科举 1905 学堂 留学 新式教育">
+          <h4>清末选官大变</h4>
+          <p>1905 年废科举，学堂毕业生、留学生、新军军官成为新式人才来源；传统科举正途让位于新教育与新式考试。</p>
+          <span class="tag jade">1905</span><span class="tag">废科举</span><span class="tag">学堂</span>
+        </div>
+      </div>
+
+      <div class="callout jade">
+        <b>清代人事的三条暗线：</b>科举决定正途身份，满汉复职决定可选官缺，密折与引见决定皇帝是否真正信任你。三者叠加，才是完整的清代仕途。
+      </div>
+    </section>
+
+    <!-- ⑦ 官衔拆解 -->
+    <section class="tab" id="decode">
+      <div class="section-head">
+        <h2>官衔拆解：本官、加衔、差遣、恩赏</h2>
+        <p>和明代一样，清代官衔也要拆开看。尤其要注意军机大臣、总督、巡抚、钦差大臣、总理衙门大臣这类“差遣”与“兼官”，它们往往比本官更能说明实权。</p>
+      </div>
+
+      <div class="legend">
+        <span><i style="background:var(--blue)"></i>本官：品级与身份</span>
+        <span><i style="background:var(--gold)"></i>加衔/兼官：地位与权限</span>
+        <span><i style="background:var(--red)"></i>差遣：实际管的事</span>
+        <span><i style="background:var(--purple)"></i>恩赏：花翎、黄马褂、宫保衔</span>
+      </div>
+
+      <div class="decode">
+        <h4>例一：军机大臣——无品级的实权核心</h4>
+        <div class="decode-line">
+          <span class="mark official">协办大学士</span>
+          <span class="mark honor">太子少保</span>
+          <span class="mark difference">军机大臣上行走</span>
+          <span class="mark addon">总理各国事务衙门大臣</span>
+        </div>
+        <p class="note">协办大学士是从一品本官，太子少保是加衔，军机大臣是差遣，总理衙门大臣是兼职。真正决定权力的是“军机大臣”这个差遣和皇帝是否每日召见。</p>
+      </div>
+
+      <div class="decode">
+        <h4>例二：总督——加衔后的地方最高长官</h4>
+        <div class="decode-line">
+          <span class="mark official">兵部尚书</span>
+          <span class="mark addon">兼都察院右都御史</span>
+          <span class="mark difference">总督两江等处地方提督军务、粮饷、操江、统辖南河事务</span>
+        </div>
+        <p class="note">兵部尚书与都察院右都御史是加衔，使总督有从一品身份并具备监察、节制文武的权力；真正管的是两江军务、粮饷、操江与南河事务。</p>
+      </div>
+
+      <div class="decode">
+        <h4>例三：巡抚——一省民政与军务</h4>
+        <div class="decode-line">
+          <span class="mark official">兵部侍郎</span>
+          <span class="mark addon">兼都察院右副都御史</span>
+          <span class="mark difference">巡抚江苏等处地方提督军务、粮饷</span>
+        </div>
+        <p class="note">巡抚本为差遣，清代成为正式地方长官；加兵部侍郎、右副都御史衔后为正二品，掌一省民政、军务、粮饷与监察。</p>
+      </div>
+
+      <div class="decode">
+        <h4>例四：提督——从一品的绿营武官</h4>
+        <div class="decode-line">
+          <span class="mark honor">太子少保</span>
+          <span class="mark official">提督直隶全省军务</span>
+          <span class="mark difference">节制各镇</span>
+        </div>
+        <p class="note">提督是从一品武官，但受总督、巡抚节制；“节制各镇”说明他能统辖总兵等各镇绿营，却不能脱离督抚独立行事。</p>
+      </div>
+
+      <div class="decode">
+        <h4>例五：钦差与恩赏——临时差遣与荣誉</h4>
+        <div class="decode-line">
+          <span class="mark difference">钦差大臣</span>
+          <span class="mark honor">赏戴双眼花翎</span>
+          <span class="mark honor">赏穿黄马褂</span>
+          <span class="mark honor">紫禁城骑马</span>
+        </div>
+        <p class="note">钦差大臣是临时差遣，代表皇帝办事；花翎、黄马褂、紫禁城骑马是恩赏与特权，不是固定官职，却能在官场中极大提高地位。</p>
+      </div>
+
+      <div class="callout red">
+        <b>清代官衔的三个高频误读：</b>军机大臣不是正式宰相，而是差遣；总督的从一品来自尚书加衔，不是本官；花翎、黄马褂是恩赏，不是品级。把本官、加衔、差遣、恩赏分开，基本就不会读错。
+      </div>
+    </section>
+
+    <!-- ⑧ 时间轴 -->
+    <section class="tab" id="timeline">
+      <div class="section-head">
+        <h2>时间轴：从议政王大臣会议到责任内阁</h2>
+        <p>清代官制经历清初八旗贵族共治、康熙南书房、雍正军机处、乾隆完备、晚清总理衙门与清末新政几个阶段，最后在 1911 年责任内阁与辛亥革命中走向终结。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl">
+          <div class="year">1616 / 1636 · 后金到清</div>
+          <h4>八旗制度与内三院</h4>
+          <p>努尔哈赤建立八旗，皇太极改国号为清，设内三院、六部等，为入关后的官制奠基。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1644 · 入关</div>
+          <h4>承明制与满汉复职</h4>
+          <p>清承明制，设内阁、六部、都察院；同时保留议政王大臣会议、八旗贵族与满汉复职，形成清代特有的双轨结构。</p>
+        </div>
+        <div class="tl">
+          <div class="year">康熙 · 1661—1722</div>
+          <h4>南书房与皇权集中</h4>
+          <p>康熙设南书房，选翰林入直参与机要，削弱议政王大臣会议的影响；密折制度也逐渐发展。</p>
+        </div>
+        <div class="tl">
+          <div class="year">雍正 · 1723—1735</div>
+          <h4>军机处设立</h4>
+          <p>因西北用兵设军机房，后称办理军机处。军机大臣每日承旨，军机处成为实际机要核心，皇权集中达到新高度。</p>
+        </div>
+        <div class="tl">
+          <div class="year">乾隆 · 1736—1795</div>
+          <h4>军机处完备，边疆体制定型</h4>
+          <p>军机处制度完备，议政王大臣会议被裁撤；伊犁将军、驻藏大臣、盟旗与伯克制度等边疆治理体系趋于定型。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1840—1860 · 晚清变局</div>
+          <h4>五口通商与总理衙门前夜</h4>
+          <p>鸦片战争与第二次鸦片战争冲击旧官制；1861 年设总理各国事务衙门，专门处理外交与洋务，旧六部体制开始出现缺口。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1861 · 咸丰十一年</div>
+          <h4>总理各国事务衙门成立</h4>
+          <p>总理衙门成为外交、洋务、海关、留学、铁路、电报等新事务的统筹机构，班列六部之前，是清末新官制的先声。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1884 / 1885</div>
+          <h4>新疆、台湾建省</h4>
+          <p>1884 年新疆建省，1885 年台湾建省，边疆治理从将军、府县体制进一步转向行省体制。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1901 · 辛丑后</div>
+          <h4>外务部与新政机构</h4>
+          <p>总理衙门改为外务部，班列六部之首；随后设练兵处、商部、巡警部、学部等新机构，传统六部职能被拆分重组。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1905—1906 · 清末新政</div>
+          <h4>废科举，官制改革</h4>
+          <p>1905 年废科举；1906 年官制改革，设外务、吏、民政、度支、礼、学、陆军、法、农工商、邮传、理藩等部，军机处仍保留。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1907—1909 · 预备立宪</div>
+          <h4>资政院、咨议局、东三省、军咨府</h4>
+          <p>1907 年筹设资政院、咨议局并改东三省；1907 设军咨处，1909 改军咨府；1909 年各省咨议局成立。</p>
+        </div>
+        <div class="tl">
+          <div class="year">1911—1912 · 终局</div>
+          <h4>责任内阁与清亡</h4>
+          <p>1911 年设责任内阁，因皇族内阁引发不满；同年辛亥革命爆发，1912 年清帝退位，传统清代官制终结。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>旧制与新制 <span class="sub">清末官制改革的直观对照</span></h3>
+        <div class="diff">
+<span class="del">- 六部：吏、户、礼、兵、刑、工</span>
+<span class="add">+ 新部：外务、吏、民政、度支、礼、学、陆军、法、农工商、邮传、理藩</span>
+<span class="del">- 军机处：机要中枢，无专署</span>
+<span class="add">+ 责任内阁：1911 年设立，设总理大臣、各部大臣</span>
+<span class="del">- 旧式科举与八旗绿营</span>
+<span class="add">+ 学堂、留学、新军、警察、咨议局、资政院</span>
+        </div>
+        <p class="note">清末新政不是简单换名字，而是把传统六部、军机处、督抚体制改造成近代内阁与各部制，但改革未能挽救清朝。</p>
+      </div>
+
+      <div class="callout">
+        <b>一张图记住清代官制：</b>清初看八旗贵族与议政王大臣会议；雍正以后看军机处；地方看督抚藩臬道府厅州县；武官看八旗绿营；边疆看将军、大臣、盟旗与伯克；清末看新部、责任内阁与咨议局。
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><b>说明：</b>本图为制度框架图，依据《清史稿·职官志》《大清会典》及清代官制常见定例整理。清代官制历经入关承明、康熙南书房、雍正军机处、乾隆完备、晚清总理衙门与清末新政等阶段，具体品级、加衔、差遣、兼官、恩赏因时、因地、因人而异。</p>
+    <p>图中品级为常见定例；顶戴、补服、花翎、世爵等细节在不同时期有调整。若要考证具体人物或事件，建议以《清史稿》《清实录》《大清会典》及档案原文为准。</p>
+  </footer>
+</div>
+
+<script>
+  const tabButtons = document.querySelectorAll('.tabs button');
+  const tabs = document.querySelectorAll('.tab');
+  function activateTab(id, shouldScroll = true){
+    if(!document.getElementById(id)) return;
+    tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    tabs.forEach(t => t.classList.toggle('active', t.id === id));
+    if(shouldScroll){
+      requestAnimationFrame(() => window.scrollTo({top:0, behavior:'smooth'}));
+    }
+  }
+  tabButtons.forEach(btn => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+
+  const search = document.getElementById('search');
+  const filterables = document.querySelectorAll('.filterable');
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    filterables.forEach(el => {
+      const text = (el.dataset.search || '') + ' ' + el.textContent;
+      el.classList.toggle('dim', q.length > 0 && !text.toLowerCase().includes(q));
+    });
+  });
+
+  let targetTab = '';
+  try{ targetTab = sessionStorage.getItem('openTab') || ''; }catch(e){}
+  if(targetTab){
+    try{ sessionStorage.removeItem('openTab'); }catch(e){}
+    if(document.getElementById(targetTab)){
+      tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === targetTab));
+      tabs.forEach(t => t.classList.toggle('active', t.id === targetTab));
+    }
+  }
+</script>
+</body>
+</html>

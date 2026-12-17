@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>历代官制图鉴 · 唐 · 宋 · 元 · 明 · 清</title>
+<style>
+  :root{
+    --paper:#f4efe4;
+    --paper-2:#fffaf0;
+    --ink:#1e242c;
+    --muted:#6d655b;
+    --line:#d6cbbb;
+    --line-2:#c4b8a6;
+    --gold:#a77b2f;
+    --gold-soft:#f3e7c9;
+    --seal:#9b3528;
+    --seal-soft:#f1ddd8;
+    --blue:#1f3a5f;
+    --blue-soft:#dde8f2;
+    --jade:#2d6b61;
+    --jade-soft:#dcece8;
+    --purple:#5a4a78;
+    --purple-soft:#e8e1f1;
+    --shadow:0 18px 48px rgba(54,40,24,.13);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 3%,rgba(157,47,40,.09),transparent 28rem),
+      radial-gradient(circle at 88% 5%,rgba(45,107,97,.09),transparent 26rem),
+      linear-gradient(90deg,rgba(92,68,40,.035) 1px,transparent 1px),
+      linear-gradient(rgba(92,68,40,.035) 1px,transparent 1px),
+      var(--paper);
+    background-size:auto,auto,32px 32px,32px 32px,auto;
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1380px;margin:0 auto;padding:30px 22px 80px}
+  header.hero{
+    position:relative;
+    overflow:hidden;
+    padding:44px 42px 36px;
+    color:#fff8e9;
+    background:
+      radial-gradient(circle at 82% 18%,rgba(255,237,185,.18),transparent 18rem),
+      radial-gradient(circle at 12% 92%,rgba(160,200,255,.12),transparent 20rem),
+      linear-gradient(135deg,#241a13,#5c3b24 56%,#8f3a2b);
+    border:1px solid #3a2a1d;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+  }
+  header.hero::after{
+    content:"制";
+    position:absolute;
+    right:34px;
+    top:-55px;
+    font-size:clamp(10rem,25vw,21rem);
+    line-height:1;
+    color:rgba(255,249,229,.07);
+    font-weight:800;
+    pointer-events:none;
+  }
+  .kicker{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    letter-spacing:.24em;
+    font-size:.78rem;
+    color:#e9cb82;
+  }
+  h1{
+    margin:.16em 0 .12em;
+    font-size:clamp(2.45rem,6vw,5.2rem);
+    letter-spacing:.08em;
+    line-height:1.06;
+    text-shadow:0 3px 18px rgba(0,0,0,.22);
+  }
+  .subtitle{
+    max-width:880px;
+    margin:0;
+    font-size:clamp(1rem,1.7vw,1.2rem);
+    color:#f2e8d6;
+  }
+  .hero-note{
+    max-width:940px;
+    margin-top:20px;
+    padding:12px 15px;
+    border-left:3px solid #e9cb82;
+    background:rgba(255,255,255,.08);
+    font-size:.94rem;
+    color:#fff8e9;
+  }
+  .hero-tools{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:24px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:9px 14px;
+    border:1px solid rgba(255,255,255,.23);
+    background:rgba(255,255,255,.09);
+    border-radius:999px;
+    font-size:.88rem;
+    color:#fff6e5;
+    transition:.18s ease;
+  }
+  .pill:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+  .timeline-strip{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:0;
+    margin:20px 0 14px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:var(--paper-2);
+    box-shadow:0 10px 30px rgba(54,40,24,.06);
+  }
+  .tc{
+    position:relative;
+    padding:16px 14px;
+    text-align:center;
+    border-right:1px solid var(--line);
+  }
+  .tc:last-child{border-right:0}
+  .tc::after{
+    content:"→";
+    position:absolute;
+    right:-9px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--seal);
+    font-weight:800;
+    z-index:2;
+  }
+  .tc:last-child::after{content:""}
+  .tc b{display:block;font-size:1.35rem;letter-spacing:.06em}
+  .tc span{display:block;font-size:.78rem;color:var(--muted);font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+  .section-title{
+    display:flex;
+    gap:16px;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin:30px 0 15px;
+    padding-bottom:11px;
+    border-bottom:2px solid var(--ink);
+  }
+  .section-title h2{margin:0;font-size:clamp(1.45rem,3vw,2.2rem);line-height:1.15}
+  .section-title p{margin:0;color:var(--muted);font-size:.9rem}
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:15px;
+  }
+  .era{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-height:254px;
+    overflow:hidden;
+    padding:21px 21px 18px;
+    border:1px solid var(--line);
+    border-top:5px solid var(--accent);
+    border-radius:17px;
+    background:rgba(255,250,240,.93);
+    box-shadow:0 10px 30px rgba(54,40,24,.075);
+    transition:.2s ease;
+  }
+  .era:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(54,40,24,.13)}
+  .era::before{
+    content:attr(data-year);
+    position:absolute;
+    right:14px;
+    top:11px;
+    font-size:.72rem;
+    letter-spacing:.06em;
+    color:var(--muted);
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  .era.tang{--accent:#9b3528}
+  .era.song{--accent:#1f665d}
+  .era.yuan{--accent:#47458c}
+  .era.ming{--accent:#9d2f28}
+  .era.qing{--accent:#31516d}
+  .era .era-no{
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    color:var(--accent);
+  }
+  .era h3{
+    margin:.1em 0 .25em;
+    font-size:1.65rem;
+    letter-spacing:.06em;
+  }
+  .era .era-sub{
+    margin:0 0 9px;
+    color:var(--muted);
+    font-size:.86rem;
+  }
+  .era .era-body{
+    margin:0 0 15px;
+    font-size:.9rem;
+    color:#4e4a43;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+  .tag{
+    padding:3px 8px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fffdf7;
+    font-size:.72rem;
+    color:var(--muted);
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  .era .go{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:auto;
+    padding-top:11px;
+    border-top:1px dashed var(--line);
+    font-size:.86rem;
+    color:var(--accent);
+    font-weight:700;
+  }
+  .era .go span{font-size:1.1rem;transition:.18s ease}
+  .era:hover .go span{transform:translateX(3px)}
+  .atlas{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px;
+    margin-top:14px;
+  }
+  .atlas-item{
+    display:flex;
+    gap:13px;
+    align-items:flex-start;
+    padding:16px;
+    background:rgba(255,250,240,.9);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 7px 22px rgba(54,40,24,.05);
+    transition:.18s ease;
+  }
+  .atlas-item:hover{border-color:var(--line-2);background:#fffaf0;transform:translateY(-2px)}
+  .atlas-icon{
+    flex:0 0 36px;
+    display:grid;
+    place-items:center;
+    height:36px;
+    border-radius:11px;
+    background:var(--soft);
+    color:var(--accent);
+    font-size:.85rem;
+    font-weight:800;
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  .atlas-item h4{margin:0 0 3px;font-size:1rem}
+  .atlas-item p{margin:0;font-size:.82rem;color:var(--muted)}
+  .compare{
+    margin-top:15px;
+    padding:18px 20px;
+    background:rgba(255,250,240,.87);
+    border:1px solid var(--line);
+    border-left:5px solid var(--seal);
+    border-radius:14px;
+  }
+  .compare h3{margin:0 0 10px;font-size:1.12rem}
+  .compare p{margin:0;color:var(--muted);font-size:.9rem}
+  .compare b{color:var(--seal)}
+  footer{
+    margin-top:34px;
+    padding:18px 2px 0;
+    border-top:2px solid var(--ink);
+    color:var(--muted);
+    font-size:.83rem;
+  }
+  footer b{color:var(--ink)}
+  .searchbar{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    max-width:830px;
+    margin-top:22px;
+    padding:10px 14px;
+    border:1px solid rgba(255,255,255,.26);
+    background:rgba(255,255,255,.11);
+    border-radius:999px;
+    backdrop-filter:blur(8px);
+  }
+  .searchbar span{color:#e9cb82;font-size:1.1rem}
+  .searchbar input{
+    width:100%;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:#fff8e9;
+    font:inherit;
+    font-size:1rem;
+  }
+  .searchbar input::placeholder{color:#e9ddc9}
+  .era.hide,.atlas-item.hide{display:none}
+  .empty-note{
+    display:none;
+    padding:18px;
+    border:1px dashed var(--line-2);
+    border-radius:14px;
+    color:var(--muted);
+    text-align:center;
+  }
+  .empty-note.show{display:block}
+  @media (max-width:980px){
+    .timeline-strip{grid-template-columns:repeat(5,minmax(110px,1fr));overflow-x:auto}
+  }
+  @media (max-width:680px){
+    .wrap{padding:15px 12px 65px}
+    header.hero{padding:28px 19px 25px;border-radius:18px}
+    h1{font-size:clamp(2.15rem,10vw,3.2rem);letter-spacing:.04em}
+    .subtitle{font-size:.98rem}
+    .hero-note{font-size:.88rem}
+    .section-title{display:block}
+    .section-title p{margin-top:5px}
+    .cards,.atlas{grid-template-columns:1fr}
+    .timeline-strip{grid-template-columns:repeat(5,minmax(126px,1fr))}
+    .tc{padding:13px 10px}
+    .tc b{font-size:1.2rem}
+    .era{min-height:auto}
+    .searchbar{padding:8px 12px}
+    .searchbar input{font-size:.88rem}
+  }
+  @media print{
+    body{background:#fff}
+    .searchbar{display:none}
+    .era:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">HISTORY · 官制图谱 COLLECTION · 618—1912</div>
+    <h1>历代官制图鉴</h1>
+    <p class="subtitle">唐 · 宋 · 元 · 明 · 清<br>把五个朝代的中央、地方、文武官制放在一起，看清制度怎样一步步变化。</p>
+    <div class="hero-note"><b>从哪儿看起：</b>唐看三省六部与使职化；宋看二府三司与官職差遣；元看一省制和行省；明看废相、内阁与督抚；清看军机处、满汉复职、八旗绿营。先看总览，再按兴趣跳到细节章节。</div>
+    <div class="searchbar"><span>⌕</span><input id="search" type="search" placeholder="搜朝代 / 关键词：三司、行省、军机处、八旗、节度使、达鲁花赤……"></div>
+    <div class="hero-tools">
+      <a class="pill" href="#eras">五朝图鉴</a>
+      <a class="pill" href="#atlas">按制度环节看</a>
+      <a class="pill" href="#compare">一句话看变化</a>
+    </div>
+  </header>
+
+  <div class="timeline-strip" aria-label="朝代时间带">
+    <div class="tc"><b>唐</b><span>618—907</span></div>
+    <div class="tc"><b>宋</b><span>960—1279</span></div>
+    <div class="tc"><b>元</b><span>1271—1368</span></div>
+    <div class="tc"><b>明</b><span>1368—1644</span></div>
+    <div class="tc"><b>清</b><span>1636—1912</span></div>
+  </div>
+
+  <section id="eras">
+    <div class="section-title">
+      <h2>五个朝代，一张图鉴一张图</h2>
+      <p>点击任意卡片进入完整交互图谱。</p>
+    </div>
+
+    <div class="cards">
+      <a class="era tang" data-year="618—907" href="show-me-唐朝官制图鉴.html">
+        <div class="era-no">TANG DYNASTY</div>
+        <h3>大唐官制图鉴</h3>
+        <p class="era-sub">三省六部 · 政事堂 · 九寺五监 · 府兵藩镇</p>
+        <p class="era-body">中书出令、门下审令、尚书执行；唐后期“使”掌实权，节度使与藩镇重塑地方。</p>
+        <div class="tags"><span class="tag">三省六部</span><span class="tag">九寺五监</span><span class="tag">节度使</span><span class="tag">九品三十阶</span></div>
+        <div class="go">进入唐代图鉴 <span>→</span></div>
+      </a>
+
+      <a class="era song" data-year="960—1279" href="show-me-宋朝官制图鉴.html">
+        <div class="era-no">SONG DYNASTY</div>
+        <h3>大宋官制图鉴</h3>
+        <p class="era-sub">二府三司 · 官职差遣 · 台谏 · 路州县</p>
+        <p class="era-body">中书管政、枢密管军、三司管钱；官员的本官、贴职与实际差遣分开看。</p>
+        <div class="tags"><span class="tag">二府三司</span><span class="tag">官·职·差遣</span><span class="tag">台谏</span><span class="tag">路州县</span></div>
+        <div class="go">进入宋代图鉴 <span>→</span></div>
+      </a>
+
+      <a class="era yuan" data-year="1271—1368" href="show-me-元朝官制图鉴.html">
+        <div class="era-no">YUAN DYNASTY</div>
+        <h3>大元官制图鉴</h3>
+        <p class="era-sub">一省制 · 行省 · 达鲁花赤 · 怯薛 · 四等人制</p>
+        <p class="era-body">中书省总政务，枢密院掌军；行省连接中央与地方，达鲁花赤体现族群等级。</p>
+        <div class="tags"><span class="tag">一省制</span><span class="tag">行省</span><span class="tag">达鲁花赤</span><span class="tag">怯薛</span></div>
+        <div class="go">进入元代图鉴 <span>→</span></div>
+      </a>
+
+      <a class="era ming" data-year="1368—1644" href="show-me-大明官制图谱.html">
+        <div class="era-no">MING DYNASTY</div>
+        <h3>大明官制图谱</h3>
+        <p class="era-sub">内阁 · 六部 · 都察院 · 卫所 · 督抚</p>
+        <p class="era-body">洪武废相后，内阁与司礼监成为中枢；地方三司分权，卫所与州县并行。</p>
+        <div class="tags"><span class="tag">内阁</span><span class="tag">六部</span><span class="tag">卫所</span><span class="tag">督抚</span></div>
+        <div class="go">进入明代图鉴 <span>→</span></div>
+      </a>
+
+      <a class="era qing" data-year="1636—1912" href="show-me-清朝官制图鉴.html">
+        <div class="era-no">QING DYNASTY</div>
+        <h3>大清官制图鉴</h3>
+        <p class="era-sub">军机处 · 满汉复职 · 八旗绿营 · 理藩院</p>
+        <p class="era-body">内阁仍是名义中枢，军机处掌机要；督抚正式化，八旗与绿营双轨并行，清末另起新制。</p>
+        <div class="tags"><span class="tag">军机处</span><span class="tag">满汉复职</span><span class="tag">八旗绿营</span><span class="tag">督抚</span></div>
+        <div class="go">进入清代图鉴 <span>→</span></div>
+      </a>
+    </div>
+    <div class="empty-note" id="empty">没有匹配内容，换个关键词试试。</div>
+  </section>
+
+  <section id="atlas">
+    <div class="section-title">
+      <h2>按制度环节看</h2>
+      <p>不按朝代纵向读，也可以横向比较同一类机构。</p>
+    </div>
+    <div class="atlas">
+      <a class="atlas-item" style="--accent:#9b3528;--soft:#f1ddd8" href="show-me-唐朝官制图鉴.html#central">
+        <div class="atlas-icon">唐</div>
+        <div><h4>唐 · 三省与政事堂</h4><p>中书、门下、尚书怎么分工，宰相为什么是加衔。</p></div>
+      </a>
+      <a class="atlas-item" style="--accent:#1f665d;--soft:#dcece8" href="show-me-宋朝官制图鉴.html#separation">
+        <div class="atlas-icon">宋</div>
+        <div><h4>宋 · 官、职、差遣</h4><p>本官、馆阁贴职与实际差遣三层怎么拆。</p></div>
+      </a>
+      <a class="atlas-item" style="--accent:#47458c;--soft:#e3e2f2" href="show-me-元朝官制图鉴.html#local">
+        <div class="atlas-icon">元</div>
+        <div><h4>元 · 行省与达鲁花赤</h4><p>中央如何用行省和地方监临官控制广大疆域。</p></div>
+      </a>
+      <a class="atlas-item" style="--accent:#9d2f28;--soft:#f1ddd8" href="show-me-大明官制图谱.html#central-civil">
+        <div class="atlas-icon">明</div>
+        <div><h4>明 · 内阁与六部</h4><p>废相以后，票拟、批红与行政执行如何运转。</p></div>
+      </a>
+      <a class="atlas-item" style="--accent:#31516d;--soft:#dde8f2" href="show-me-清朝官制图鉴.html#central">
+        <div class="atlas-icon">清</div>
+        <div><h4>清 · 军机处与满汉复职</h4><p>名义中枢与机要中枢并存，军机大臣为何无品级。</p></div>
+      </a>
+      <a class="atlas-item" style="--accent:#a77b2f;--soft:#f3e7c9" href="show-me-唐朝官制图鉴.html#military">
+        <div class="atlas-icon">武</div>
+        <div><h4>唐 · 府兵到藩镇</h4><p>兵农合一怎样变成节度使坐大、藩镇割据。</p></div>
+      </a>
+      <a class="atlas-item" style="--accent:#a77b2f;--soft:#f3e7c9" href="show-me-宋朝官制图鉴.html#military">
+        <div class="atlas-icon">军</div>
+        <div><h4>宋 · 调兵与统兵</h4><p>枢密院、三衙、率臣为何要分成三层。</p></div>
+      </a>
+      <a class="atlas-item" style="--accent:#a77b2f;--soft:#f3e7c9" href="show-me-清朝官制图鉴.html#military">
+        <div class="atlas-icon">兵</div>
+        <div><h4>清 · 八旗与绿营</h4><p>旗籍世兵和汉兵经制军怎样双轨并行。</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="compare" class="compare">
+    <h3>一句话看五朝变化</h3>
+    <p><b>唐：</b>三省六部规范分工，后期实权转到“使”与藩镇。<b>宋：</b>把相权、军权和财权拆开，并形成官、职、差遣三层。<b>元：</b>行政权集中到中书省，用行省和达鲁花赤控制地方。<b>明：</b>废丞相后由内阁票拟、司礼监批红，地方三司分权。<b>清：</b>内阁保留名义地位，军机处掌机要，督抚正式化、八旗绿营并行，清末转向新官制。</p>
+  </section>
+
+  <footer>
+    <p><b>内容范围：</b>主页收录唐、宋、元、明、清五份官制图鉴，覆盖中央与地方、文职与武职、品级、选任考课、制度演变。各图鉴依据正史职官志、会典及常见制度定例整理；具体人物与时期的兼官、差遣、品级，需回到原始史料核对。</p>
+  </footer>
+</div>
+
+<script>
+  const search = document.getElementById('search');
+  const eras = document.querySelectorAll('.era');
+  const atlasItems = document.querySelectorAll('.atlas-item');
+  const empty = document.getElementById('empty');
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    eras.forEach(el => {
+      const hit = !q || el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('hide', !hit);
+      if(hit) visible++;
+    });
+    atlasItems.forEach(el => {
+      const hit = !q || el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('hide', !hit);
+    });
+    empty.classList.toggle('show', visible === 0);
+  });
+</script>
+</body>
+</html>
